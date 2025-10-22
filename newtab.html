@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sticky New Tab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="toolbar" role="toolbar" aria-label="付箋ツールバー">
+      <button id="addTextNote" type="button">テキスト付箋</button>
+      <button id="addImageNote" type="button">画像付箋</button>
+      <input id="imagePicker" type="file" accept="image/*" aria-hidden="true" />
+      <button id="clearBoard" type="button">全削除</button>
+      <label class="background-picker" for="backgroundColor">
+        <span>背景色</span>
+        <input id="backgroundColor" type="color" value="#fceabb" />
+      </label>
+    </div>
+    <main id="board" class="board" aria-live="polite"></main>
+    <template id="noteTemplate">
+      <article class="note" tabindex="0" role="region">
+        <header class="note-header">
+          <span class="note-title">付箋</span>
+          <div class="note-actions">
+            <button class="bring-front" type="button" title="前面">前面</button>
+            <button class="delete" type="button" title="削除">削除</button>
+          </div>
+        </header>
+        <section class="note-body"></section>
+        <div class="resize-handle" aria-hidden="true"></div>
+      </article>
+    </template>
+    <script type="module" src="newtab.js"></script>
+  </body>
+</html>

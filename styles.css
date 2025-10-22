@@ -1,0 +1,201 @@
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: #f7f7f7;
+  overflow: hidden;
+}
+
+body {
+  position: relative;
+}
+
+.toolbar {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  border-radius: 999px;
+  z-index: 1000;
+  backdrop-filter: blur(6px);
+  align-items: center;
+}
+
+.toolbar button {
+  border: none;
+  border-radius: 32px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  background: #ffe27a;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.toolbar button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.toolbar button:active {
+  transform: translateY(0);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+#imagePicker {
+  display: none;
+}
+
+.background-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.08);
+  color: #45330c;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.background-picker input[type="color"] {
+  -webkit-appearance: none;
+  border: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.background-picker input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+  border-radius: 50%;
+}
+
+.background-picker input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 50%;
+}
+
+.board {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  padding: 100px 40px 40px;
+  background: linear-gradient(135deg, #fceabb 0%, #f8b500 100%);
+  overflow: hidden;
+}
+
+.note {
+  position: absolute;
+  min-width: 200px;
+  min-height: 180px;
+  width: 240px;
+  height: 220px;
+  background: #fffbe6;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+}
+
+.note-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  cursor: move;
+  font-weight: 600;
+  color: #45330c;
+  touch-action: none;
+}
+
+.note-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.note-actions button {
+  border: none;
+  border-radius: 10px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.08);
+  color: #45330c;
+}
+
+.note-body {
+  flex: 1;
+  padding: 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.note textarea {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  resize: none;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #2d2d2d;
+  outline: none;
+}
+
+.note img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  border-radius: 8px;
+}
+
+.resize-handle {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  right: 6px;
+  bottom: 6px;
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  cursor: se-resize;
+  touch-action: none;
+}
+
+.note:focus-visible {
+  outline: 2px solid #2f6f9f;
+}
+
+@media (max-width: 720px) {
+  .toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .toolbar button {
+    flex: 1 1 auto;
+  }
+}
